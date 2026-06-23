@@ -44,32 +44,31 @@ const ProductCard = ({ product }) => {
   return (
     <>
       <div className="group relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-2xl border border-slate-700/50 hover:border-purple-500/50 overflow-hidden transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-purple-500/30 backdrop-blur-xl">
-        
+
         {/* Animated Background Gradient on Hover */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 via-purple-600/0 to-pink-600/0 group-hover:from-blue-600/10 group-hover:via-purple-600/10 group-hover:to-pink-600/10 transition-all duration-300 pointer-events-none"></div>
 
         {/* Content */}
         <div className="relative z-10 p-5">
-          
+
           {/* Image Container */}
           <div className="relative mb-4 overflow-hidden rounded-xl bg-gradient-to-br from-slate-700/50 to-slate-800/50 border border-slate-700/30 group-hover:border-slate-600/50 transition-all duration-300">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-purple-500/0 to-pink-500/0 group-hover:from-blue-500/10 group-hover:via-purple-500/10 group-hover:to-pink-500/10 transition-all duration-300 pointer-events-none"></div>
-            
+
             <img
               src={product.image}
               alt={product.title}
               className="h-52 w-full object-contain transition-transform duration-500 group-hover:scale-110 filter group-hover:brightness-110"
             />
-            
+
             {/* Wishlist Badge */}
             <div className="absolute top-4 right-4 z-20">
               <button
                 onClick={handleWishlist}
-                className={`p-2.5 rounded-full transition-all duration-300 transform hover:scale-110 backdrop-blur-xl shadow-lg border-2 ${
-                  isWishlisted
+                className={`p-2.5 rounded-full transition-all duration-300 transform hover:scale-110 backdrop-blur-xl shadow-lg border-2 ${isWishlisted
                     ? "bg-gradient-to-br from-pink-600 to-pink-500 border-pink-400 shadow-pink-500/50"
                     : "bg-slate-800/50 border-slate-700/50 hover:border-pink-500/50 text-slate-400 hover:text-pink-300"
-                }`}
+                  }`}
               >
                 <svg
                   className="w-5 h-5"
@@ -125,7 +124,7 @@ const ProductCard = ({ product }) => {
             <p className="text-sm text-slate-500 line-through mt-1">
               ₹{Math.round(product.price * 100)}
             </p>
-            <div className="inline-block mt-2 px-2 py-1 bg-red-600/20 border border-red-500/30 rounded text-xs font-bold text-red-400">
+            <div className="inline-block mt-2 px-2 py-1 bg-green-500 border bg-green-500 rounded text-xs font-bold text-black">
               15% OFF
             </div>
           </div>
@@ -135,18 +134,16 @@ const ProductCard = ({ product }) => {
             {/* Add to Cart Button */}
             <button
               onClick={handleCart}
-              className={`group/btn flex-1 relative py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-300 transform overflow-hidden border-2 flex items-center justify-center gap-2 ${
-                isInCart
-                  ? "bg-gradient-to-r from-green-600 to-green-500 border-green-400 text-white shadow-lg shadow-green-500/50 hover:shadow-xl hover:shadow-green-500/75"
+              className={`group/btn flex-1 relative py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-300 transform overflow-hidden border-2 flex items-center justify-center gap-2 ${isInCart
+                  ? "bg-gradient-to-r bg-red-500 to bg-red-400 border-red-400 text-white shadow-lg shadow-red-500/50 hover:shadow-xl hover:shadow-red-500/75"
                   : "bg-gradient-to-r from-blue-600 to-purple-600 border-purple-400/50 text-white hover:shadow-xl hover:shadow-purple-500/50 hover:scale-105 active:scale-95"
-              }`}
+                }`}
             >
               <div
-                className={`absolute inset-0 bg-gradient-to-r ${
-                  isInCart
+                className={`absolute inset-0 bg-gradient-to-r ${isInCart
                     ? "from-green-500 to-green-400"
                     : "from-purple-600 to-pink-600"
-                } opacity-0 group-hover/btn:opacity-20 transition-opacity duration-300 -z-10`}
+                  } opacity-0 group-hover/btn:opacity-20 transition-opacity duration-300 -z-10`}
               ></div>
 
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

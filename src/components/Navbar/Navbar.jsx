@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   const wishlistItems = useSelector(
     (state) => state.wishlist?.items || []
@@ -105,7 +107,10 @@ const Navbar = () => {
               </button>
 
               {/* Cart */}
-              <button className="group relative p-2.5 text-slate-400 hover:text-white transition-colors duration-200 rounded-lg hover:bg-slate-800/50">
+              <button
+                onClick={() => navigate("/cart")}
+                className="group relative p-2.5 text-slate-400 hover:text-white transition-colors duration-200 rounded-lg hover:bg-slate-800/50"
+              >
                 <svg
                   className="w-5 h-5 group-hover:scale-110 transition-transform"
                   fill="none"

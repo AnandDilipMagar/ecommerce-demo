@@ -4,6 +4,7 @@ import ProductCard from "../components/ProductCard/ProductCard";
 import SearchBar from "../components/SearchBar/SearchBar";
 import Pagination from "../components/Pagination/Pagination";
 import { useProducts } from "../hooks/useProduct";
+import ProductSkeleton from "../components/ProductSkleton/ProductSkleton";
 
 const Home = () => {
   const { data = [], isLoading } = useProducts();
@@ -39,30 +40,25 @@ const Home = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black flex items-center justify-center relative overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-96 h-96 bg-pink-600 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+      <>
+        <Navbar />
 
-        <div className="relative text-center z-10">
-          <div className="mb-6 flex justify-center">
-            <div className="relative w-20 h-20">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-lg opacity-75 animate-pulse"></div>
-              <div className="relative w-full h-full border-4 border-transparent border-t-blue-400 border-r-purple-400 rounded-full animate-spin"></div>
+        <div className="min-h-screen bg-gradient-to-br from-black via-slate-950 to-slate-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+
+            <div className="mb-12 text-center">
+              <div className="h-12 w-80 mx-auto bg-slate-800 rounded-lg animate-pulse mb-4"></div>
+              <div className="h-6 w-96 mx-auto bg-slate-800 rounded-lg animate-pulse"></div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[...Array(6)].map((_, index) => (
+                <ProductSkeleton key={index} />
+              ))}
             </div>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2 animate-pulse">
-            Loading Premium Collection
-          </h2>
-          <p className="text-slate-300 font-medium">Curating the finest products for you...</p>
-          <div className="mt-6 flex gap-2 justify-center">
-            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: "0s" }}></div>
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
-            <div className="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></div>
-          </div>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -117,7 +113,7 @@ const Home = () => {
           {/* Search Section */}
           <div className="mb-16 animate-fadeIn animation-delay-300">
             <div className="flex items-center gap-4 mb-8">
-              
+
               {search && (
                 <span className="inline-block px-4 py-2 bg-blue-900/30 text-blue-300 rounded-full text-sm font-semibold animate-fadeIn border border-blue-500/30">
                   Searching...
@@ -144,13 +140,12 @@ const Home = () => {
               </div>
             )}
           </div>
-
+            
           {/* Products Grid */}
           {displayedProducts.length > 0 ? (
             <>
-              <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 transition-all duration-500 ${
-                isSearching ? "opacity-50 scale-95" : "opacity-100 scale-100"
-              }`}>
+              <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 transition-all duration-500 ${isSearching ? "opacity-50 scale-95" : "opacity-100 scale-100"
+                }`}>
                 {displayedProducts.map((product, index) => (
                   <div
                     key={product.id}
